@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native'
+import { Pressable, ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native'
 import React from 'react'
 import ThemeView from '@/theme/ThemeView'
 import ThemeText from '@/theme/ThemeText'
@@ -8,10 +8,34 @@ import ThemeAccent from '@/theme/ThemeAccent'
 import { ArrowDownLeftIcon, ArrowUpRightIcon, VideoCameraIcon, PhoneIcon } from 'react-native-heroicons/outline'
 import { colors } from '@/theme/colours'
 import ThemeInput from '@/theme/ThemeInput'
+import { useRouter } from 'expo-router'
+import { useDispatch, useSelector } from 'react-redux'
+import { AppDispatch, RootState } from '@/store/store'
+import { setCurrChat } from '@/store/chatStore/chatMsgSlice'
+
+interface CurrChat {
+    id: string,
+    name: string,
+    message: string,
+    timestamp: string,
+    image: string
+}
 
 export default function CallList() {
     const colorScheme = useColorScheme() ?? 'light';
     const theme = colors[colorScheme];
+
+    const dispatch = useDispatch<AppDispatch>();
+    const currChat = useSelector((state: RootState) => state.chatMsg.currChat)
+
+    const router = useRouter();
+
+    const handleDispatch = (data: CurrChat) => {
+        dispatch(setCurrChat(data))
+        router.push(`/chats/${data.id}` as any)
+
+        console.log(currChat)
+    }
 
     return (
         <ScrollView className='flex-1 px-3 py-4'>
@@ -46,7 +70,10 @@ export default function CallList() {
                 <View className='mb-[10rem]'>
                     {
                         calls.map((item, index) => (
-                            <View key={item.id}>
+                            <Pressable
+                                onPress={() => router.push(`/calls/${item.id}`)}
+                                key={item.id}
+                            >
                                 <View className="flex-row items-center justify-between py-3">
                                     <View className="flex-row items-center gap-3">
                                         <Image source={{ uri: item.image }} className="w-12 h-12 rounded-full" />
@@ -77,7 +104,7 @@ export default function CallList() {
 
                                 {/* Separator (don't render after last item) */}
                                 {index !== calls.length - 1 && <View className="my-1" />}
-                            </View>
+                            </Pressable>
                         ))
                     }
                 </View>

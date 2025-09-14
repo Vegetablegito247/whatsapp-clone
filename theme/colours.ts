@@ -14,7 +14,8 @@ export const colors = {
         inputBg: '#dbdbdb',
         inputText: '#565656',
         card: '#fff',
-        commBg: '#eaeaea'
+        commBg: '#eaeaea',
+        commHead: '#ffffff'
     },
     dark: {
         background: '#000',
@@ -27,6 +28,7 @@ export const colors = {
         inputBg: '#565656',
         inputText: '#dbdbdb',
         card: '#0e0a16',
-        commBg: '#000'
+        commBg: '#000',
+        commHead: '#303030'
     }
 }

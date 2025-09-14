@@ -226,6 +226,26 @@ export const statuses = [
     },
 ];
 
+export const stories = [
+    {
+        id: '1',
+        image: 'https://i.pinimg.com/736x/48/8f/36/488f3626e0aba563b33f3dc71cb2e38f.jpg',
+        caption: 'The latest news from around the world',
+    },
+    {
+        id: '2',
+        image: 'https://occ-0-8407-2218.1.nflxso.net/dnm/api/v6/Z-WHgqd_TeJxSuha8aZ5WpyLcX8/AAAABUZRetY0NwWkIBQ-9QF0PLIDcuUCPKgno_8riE_In9tHRgqqTTSG-vGiP5ctXrVMY4PESkV5-x1LE_MGn32QtUZfnoNR4Hx9GoRI.jpg?r=9fa',
+        caption: 'Omg the breaking bad is out'
+
+    },
+    {
+        id: '3',
+        image: 'https://imgix.ranker.com/user_node_img/50105/1002084251/original/1002084251-photo-u1?auto=format&q=60&fit=crop&fm=pjpg&dpr=2&w=355',
+        caption: 'Anime be like'
+
+    }
+]
+
 export const channels = [
     {
         id: '1',
@@ -537,3 +557,61 @@ export const chatData = [
         timestamp: '10:10 AM',
     },
 ];
+
+export const skyNewsData = [
+    {
+        id: 'n1',
+        title: 'UK Prime Minister Unveils £50 Billion Economic Growth Plan to Boost Jobs and Innovation',
+        timestamp: '9:00 AM',
+        image: 'https://cdnuploads.aa.com.tr/uploads/Contents/2025/04/09/thumbs_b_c_631453c0207b643c9f24d2181167638b.jpg?v=152505',
+        reactions: [
+            { type: 'like', count: 320 },
+            { type: 'love', count: 105 },
+            { type: 'angry', count: 22 }
+        ]
+    },
+    {
+        id: 'n2',
+        title: 'Torrential Rain Sparks Severe Flooding Across Central London, Disrupting Travel and Businesses',
+        timestamp: '9:30 AM',
+        image: 'https://www.telegraph.co.uk/content/dam/news/2022/08/17/TELEMMGLPICT000306129389_trans_NvBQzQNjv4BqyBQSM7W3TfwBviL2F2h2i8UdOo8MQ9-WOQwS_3lmJTs.jpeg',
+        reactions: [
+            { type: 'like', count: 210 },
+            { type: 'sad', count: 90 },
+            { type: 'wow', count: 44 }
+        ]
+    },
+    {
+        id: 'n3',
+        title: 'England Thrashes Australia in Cricket World Cup, Securing Spot in Semi-Finals',
+        timestamp: '10:00 AM',
+        image: 'https://media.cnn.com/api/v1/images/stellar/prod/190711105106-australia-england-cwc-01.jpg?q=w_1110,c_fill',
+        reactions: [
+            { type: 'like', count: 400 },
+            { type: 'love', count: 180 },
+            { type: 'wow', count: 60 }
+        ]
+    },
+    {
+        id: 'n4',
+        title: 'Tech Giants Google, Microsoft, and OpenAI Release Joint AI Safety Guidelines to Regulate Industry Growth',
+        timestamp: '10:45 AM',
+        image: 'https://images.indianexpress.com/2023/07/AI-Safety-Body.jpg',
+        reactions: [
+            { type: 'like', count: 275 },
+            { type: 'love', count: 150 },
+            { type: 'thinking', count: 33 }
+        ]
+    },
+    {
+        id: 'n5',
+        title: 'Groundbreaking Wildlife Conservation Project Launches in Kenya to Protect Endangered Species',
+        timestamp: '11:15 AM',
+        image: 'https://i.natgeofe.com/n/e8ab320e-0cb1-4073-9306-d1cf3af22aa6/MM9320_200516_011455.jpg',
+        reactions: [
+            { type: 'like', count: 390 },
+            { type: 'love', count: 200 },
+            { type: 'wow', count: 55 }
+        ]
+    }
+]

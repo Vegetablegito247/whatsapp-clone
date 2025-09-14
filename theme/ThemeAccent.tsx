@@ -7,7 +7,7 @@ export default function ThemeAccent({ style, ...props }: any) {
     const theme = colors[colorTheme]
 
     return (
-        <Text style={[style, { color: theme.accent }]} {...props} />
+        <Text style={[{ color: theme.accent }, style]} {...props} />
     )
 }
 

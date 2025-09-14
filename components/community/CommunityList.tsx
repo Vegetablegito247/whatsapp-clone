@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { Image, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
 import React from 'react'
 import { colors } from '@/theme/colours';
 import ThemeCard from '@/theme/ThemeCard';
@@ -6,10 +6,13 @@ import { ChevronRightIcon, PlusCircleIcon, UserGroupIcon } from 'react-native-he
 import ThemeText from '@/theme/ThemeText';
 import { communitiesList } from '@/data/data';
 import { BellAlertIcon } from 'react-native-heroicons/outline';
+import { useRouter } from 'expo-router';
 
 export default function CommunityList() {
     const colorTheme = useColorScheme() ?? 'light';
     const theme = colors[colorTheme];
+
+    const router = useRouter();
 
     return (
         <ScrollView
@@ -35,7 +38,7 @@ export default function CommunityList() {
                 {
                     communitiesList.map((item, index) => (
                         <ThemeCard key={index}>
-                            <View className='flex-row gap-3 items-center p-3 border-b-[1px] border-gray-400'>
+                            <Pressable onPress={() => router.push(`/community/${item.id}`)} className='flex-row gap-3 items-center p-3 border-b-[1px] border-gray-400'>
                                 {
                                     item.image.length === 0 || '' ? (
                                         <View className='w-[50px] h-[50px] bg-slate-700 rounded-xl flex-row items-center justify-center'>
@@ -46,11 +49,11 @@ export default function CommunityList() {
                                     )
                                 }
                                 <ThemeText className='font-semibold text-lg'>{item.title}</ThemeText>
-                            </View>
+                            </Pressable>
                             <View className='flex-col gap-3 p-3'>
                                 {
                                     item.groups.slice(0, 2).map((grp, index) => (
-                                        <View className='flex-row gap-3 items-center' key={index}>
+                                        <Pressable onPress={() => router.push(`/community/communityView/${item.id}` as any)} className='flex-row gap-3 items-center' key={index}>
                                             {
                                                 grp.name.toLowerCase() === 'announcements' ? (
                                                     grp.image.length === 0 || '' ? (
@@ -77,15 +80,15 @@ export default function CommunityList() {
                                                 </View>
                                                 <Text className='text-slate-600'>{grp.updates.length > 40 ? grp.updates.substring(0, 40) + '...' : grp.updates}</Text>
                                             </View>
-                                        </View>
+                                        </Pressable>
                                     ))
                                 }
-                                <View className='flex-row gap-3 items-center'>
+                                <Pressable onPress={() => router.push(`/community/${item.id}`)} className='flex-row gap-3 items-center'>
                                     <View className='w-[40px] h-[40px] flex-row items-center justify-center'>
                                         <ChevronRightIcon size={16} color={theme.text} />
                                     </View>
                                     <Text className='text-slate-600'>View all</Text>
-                                </View>
+                                </Pressable>
                             </View>
                         </ThemeCard>
                     ))

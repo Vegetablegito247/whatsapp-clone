@@ -16,7 +16,6 @@ export default function ThemeBubble({ style, sender2 = false, ...props }: any) {
 const styles = StyleSheet.create({
   bubble: {
     borderRadius: 10,
-    padding: 10,
     marginVertical: 5,
     maxWidth: '75%'
   }

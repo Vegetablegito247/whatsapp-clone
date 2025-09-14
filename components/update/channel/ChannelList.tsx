@@ -1,12 +1,14 @@
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import ThemeView from '@/theme/ThemeView'
 import ThemeText from '@/theme/ThemeText'
 import ThemeInput from '@/theme/ThemeInput'
 import { channels, chats } from '@/data/data'
 import ThemeAccent from '@/theme/ThemeAccent'
+import { useRouter } from 'expo-router'
 
 export default function ChannelList() {
+    const router = useRouter();
     return (
         <ThemeView className='mt-5'>
             <View className='flex-row items-center justify-between'>
@@ -19,7 +21,10 @@ export default function ChannelList() {
             <View className='mb-[10rem]'>
                 {
                     channels.map((item, index) => (
-                        <View key={item.id}>
+                        <Pressable
+                            onPress={() => router.push(`/updates/channels/${item.id}`)}
+                            key={item.id}
+                        >
                             <View className="flex-row items-center justify-between p-3">
                                 <View className="flex-row items-center gap-3">
                                     <Image source={{ uri: item.image }} className="w-12 h-12 rounded-full" />
@@ -39,7 +44,7 @@ export default function ChannelList() {
 
                             {/* Separator (don't render after last item) */}
                             {index !== chats.length - 1 && <View className="my-1" />}
-                        </View>
+                        </Pressable>
                     ))
                 }
             </View>

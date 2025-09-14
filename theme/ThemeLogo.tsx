@@ -4,10 +4,10 @@ import { colors } from './colours';
 
 export default function ThemeLogo({ ...props }: any) {
     const colorTheme = useColorScheme() ?? 'light';
-    const logo = colorTheme === 'dark' ? '' : '';
+    const logo = colorTheme === 'dark' ? require("../assets/images/dark.png") : require("../assets/images/light.png");
 
     return (
-        <Image source={{ uri: logo }} {...props} />
+        <Image source={ logo } {...props} />
     )
 }
 

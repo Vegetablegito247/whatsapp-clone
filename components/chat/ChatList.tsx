@@ -8,6 +8,18 @@ import ThemeInput from '@/theme/ThemeInput'
 import { colors } from '@/theme/colours'
 import { category, chats } from '@/data/data'
 import { useNavigation, useRouter } from 'expo-router'
+import { useDispatch } from 'react-redux'
+import { AppDispatch, RootState } from '@/store/store'
+import { setCurrChat } from '@/store/chatStore/chatMsgSlice'
+import { useSelector } from 'react-redux'
+
+interface CurrChat {
+    id: string,
+    name: string,
+    message: string,
+    timestamp: string,
+    image: string
+}
 
 export default function ChatList({ handleNavigate }: any) {
     const colorTheme = useColorScheme() ?? 'light';
@@ -18,7 +30,17 @@ export default function ChatList({ handleNavigate }: any) {
         setActiveCategory(id)
     }
 
-    const navigate = useNavigation();
+    const dispatch = useDispatch<AppDispatch>();
+    const currChat = useSelector((state: RootState) => state.chatMsg.currChat)
+
+    const router = useRouter();
+
+    const handleDispatch = (data: CurrChat) => {
+        dispatch(setCurrChat(data))
+        router.push(`/chats/${data.id}` as any)
+
+        console.log(currChat)
+    }
 
     return (
         <ScrollView
@@ -49,7 +71,7 @@ export default function ChatList({ handleNavigate }: any) {
                     {
                         chats.map((item, index) => (
                             <Pressable
-                                onPress={handleNavigate}
+                                onPress={() => handleDispatch(item)}
                                 key={item.id}
                             >
                                 <View className="flex-row items-center justify-between p-3">
